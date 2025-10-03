@@ -1,0 +1,85 @@
+org: danielfredrik
+service: shui-backend
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: eu-north-1
+  iam:
+    role: arn:aws:iam::290475165275:role/first
+  httpApi:
+    cors: true
+
+functions:
+  postMessage:
+    handler: functions/postMessage/index.handler
+    events:
+      - httpApi:
+          path: /messages
+          method: post
+
+  updateMessage:
+    handler: functions/updateMessage/index.handler
+    events:
+      - httpApi:
+          path: /messages/{username}/{id}
+          method: put
+
+  getMessages:
+    handler: functions/getMessages/index.handler
+    events:
+      - httpApi:
+          path: /messages
+          method: get
+
+  getMessageById:
+    handler: functions/getMessageById/index.handler
+    events:
+      - httpApi:
+          path: /messages/{username}/{id}
+          method: get        
+
+  getMessagesByUser:
+    handler: functions/getMessagesByUser/index.handler
+    events:
+      - httpApi:
+          path: /messages/{username}
+          method: get      
+
+  deleteMessage:
+    handler: functions/deleteMessage/index.handler
+    events:
+      - httpApi:
+          path: /messages/{username}/{id}
+          method: delete
+
+resources:
+  Resources:
+    shuiTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: shuiTable
+        AttributeDefinitions:
+          - AttributeName: pk
+            AttributeType: S
+          - AttributeName: sk
+            AttributeType: S
+          - AttributeName: GSIPK
+            AttributeType: S
+          - AttributeName: GSISK
+            AttributeType: S
+        KeySchema:
+          - AttributeName: pk
+            KeyType: HASH
+          - AttributeName: sk
+            KeyType: RANGE
+        BillingMode: PAY_PER_REQUEST
+        GlobalSecondaryIndexes:
+          - IndexName: AllMessagesIndex
+            KeySchema:
+              - AttributeName: GSIPK
+                KeyType: HASH
+              - AttributeName: GSISK
+                KeyType: RANGE
+            Projection:
+              ProjectionType: ALL

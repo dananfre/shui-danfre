@@ -1,0 +1,240 @@
+:root {
+  --color-primary: #EF4343;
+  --color-background: #19274A;
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-background);
+  font-family: 'fira sans', sans-serif;
+  padding-bottom: 70px;
+}
+
+.logo {
+  width: 42px;
+  margin-left: 32px;
+  position: fixed;
+  top: 0;
+}
+
+.write-symbol-large {
+  width: 72px;
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+}
+
+h1, h2 {
+  font-family: 'sansitaone', sans-serif;
+  color: var(--color-primary);
+}
+
+h1 {
+  font-size: 32px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+.loading {
+  text-align: center;
+  color: #FFFFFF;
+  margin-top: 2em;
+}
+
+/* Messages display */
+
+.flow {
+  display: flex;
+  flex-direction: column;
+}
+
+.message-list {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  padding-top: 40px;
+}
+
+.no-messages-found {
+  color: white;
+  text-align: center;
+  margin-top: 20em;
+  font-size: 1.5em;
+}
+
+/* Message */
+
+.message-card {
+  padding: 15px;
+  background-color: white;
+}
+
+.message-content {
+  width: 100%;
+}
+
+.message-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.message-content h3 {
+  margin-top: 0;
+  font-style: italic;
+}
+
+.message-content p {
+  margin: 10px 0;
+}
+
+.message-content small {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+.message-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.username-link {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.username-link::before {
+  content: "— ";
+  color: black;
+  text-decoration: none;
+}
+
+.username-link:hover {
+  opacity: 1;
+}
+
+.icon-btn {
+  border: none;
+  width: 30px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.icon-btn:hover {
+  opacity: 1;
+}
+
+/* Write message */
+
+.write-container {
+  max-width: 100%;
+  margin: 20px;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #fff;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.text-input,
+.username-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box; 
+}
+
+.text-input {
+  resize: vertical; 
+  min-height: 150px;
+}
+
+.submit-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+  background-color: #0056b3;
+}
+
+.status-message {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* Info */
+
+.info-container {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  bottom: 32px;
+  left: 32px;
+  z-index: 100;
+}
+
+.info-icon {
+  cursor: pointer;
+  height: 30px;
+  fill: var(--color-primary);
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.info-icon:hover {
+  opacity: 1;
+  fill: var(--color-primary);
+}
+
+.info-box {
+  position: absolute;
+  bottom: 32px;
+  left: 10px;
+  width: 260px;
+  padding: 1rem;
+  background: #fff;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  cursor: pointer;
+}
